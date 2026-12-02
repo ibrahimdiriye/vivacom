@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 704 225" width="704" height="225" id="wordmark">
+  <path fill="var(--plum, #732158)" d="M 94 6 C 96 24, 106 40, 126 47 C 125 29, 114 13, 94 6 Z" />
+  <g fill="var(--plum, #732158)">
+  <polygon points="10,60 30,60 70,142 110,60 130,60 77,170 63,170" />
+  <polygon points="145,82 161,115 187,170 167,170 135,104" />
+  <polygon points="172,60 192,60 232,142 272,60 292,60 239,170 225,170" />
+  <polygon points="258,170 312,60 326,60 380,170 360,170 319,86 278,170" />
+  </g>
+  <g fill="var(--wordmark-gold, #f1ae38)">
+  <path fill-rule="evenodd" d=" M 475 89 A 45 56 0 1 0 475 141 L 457 134 A 28 39 0 1 1 457 96 Z" />
+  <path fill-rule="evenodd" d=" M 536 58 A 44 57 0 1 0 536 172 A 44 57 0 1 0 536 58 M 536 75 A 27 40 0 1 1 536 155 A 27 40 0 1 1 536 75 Z" />
+  <polygon points="596,60 614,60 645,118 676,60 694,60 694,170 677,170 677,95 650,144 640,144 613,95 613,170 596,170" />
+  </g>
+  <text x="166" y="205" fill="var(--plum, #732158)" font-family="Inter,Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="2.1">SYSTEM INTEGRATION &amp; SOFTWARE DESIGN</text>
+</svg>

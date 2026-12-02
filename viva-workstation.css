@@ -1,0 +1,509 @@
+:root {
+  --crt-bg: #101b1a;
+  --case-mark-ink: #5b2933;
+  --desk-shadow: #3a1b273f;
+  --machine-focus: #fff1b6;
+  --switch-red: #992d25;
+  --switch-light: #f98462;
+  --switch-shade: #652119;
+  --switch-edge: #5c2a1b;
+  --switch-pressed: #451b11;
+  --power-idle: #7b531b;
+  --power-idle-light: #bd8c3b;
+  --power-idle-edge: #46300b;
+  --power-on: #ffc750;
+  --power-on-light: #ffe39a;
+  --power-on-edge: #ac6523;
+  --drive-disk-shadow: #1d170f;
+  --drive-idle: #473d2e;
+  --drive-edge: #ead4aa;
+  --drive-on: #abed73;
+  --drive-insert: #ffdf87;
+  --drive-insert-shadow: #1f180d55;
+  --drive-full: #9e3426;
+  --drive-pressed: #59412a;
+  --crt-glass-shadow: #11171155;
+  --crt-progress-track: #304c3b;
+  --cursor-shadow: #000;
+  --cursor-ink: #1b251e;
+  --cursor-light: #fffdf3;
+  --mouse-shadow: #15201b80;
+  --disk-well: #101f20;
+  --disk-well-shadow: #0a1213;
+  --disk-edge: #897e78;
+  --disk-light: #62595c;
+  --disk-shade: #17241f;
+  --disk-metal-light: #c7c5bb;
+  --disk-metal-ink: #3d3a3b;
+  --disk-metal-shade: #adaca4;
+  --disk-metal-edge: #737270;
+  --disk-notch: #191918;
+  --switch-hover: #b64132;
+  --crt-dialog-shadow: #1b12197a;
+  --crt-dialog-backdrop: #16141ab5;
+}
+
+.workstation {
+  position: relative;
+  min-width: 0;
+  width: 100%;
+  max-width: 740px;
+  justify-self: center;
+  color: var(--gold-ink);
+}
+
+.bench { position: relative; }
+.case-mark, .boot-mark {
+  display: block;
+  aspect-ratio: 1;
+  pointer-events: none;
+}
+.case-mark {
+  position: absolute;
+  z-index: 1;
+  top: 58%;
+  left: 84.6%;
+  width: 2.85%;
+  color: var(--case-mark-ink);
+}
+.boot-mark { width: clamp(20px, 14%, 52px); color: var(--phosphor); }
+:is(.case-mark, .boot-mark) svg { display: block; width: 100%; height: 100%; }
+:is(.case-mark, .boot-mark) path { fill: currentColor; }
+
+.computer { position: relative; isolation: isolate; container-type: inline-size; padding-bottom: 4%; }
+.machine { position: relative; }
+.machine-case {
+  filter: drop-shadow(0 5px 6px var(--desk-shadow));
+  width: 100%;
+  height: auto;
+  clip-path: polygon(0 0, 100% 0, 100% 66.2%, 95.25% 66.2%, 95.25% 70%, 93.5% 73.8%, 0 73.8%);
+}
+.keyboard {
+  position: absolute;
+  inset: 0;
+  background: url(assets/workstation.webp) center / 100% 100%;
+  clip-path: polygon(0 73.75%, 78.6% 73.75%, 79.9% 79.7%, 82% 97%, 81.5% 100%, 0 100%);
+  transform: scale(.85);
+  transform-origin: left 74.5%;
+  pointer-events: none;
+}
+
+.machine-controls button {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline-offset: 1px;
+  touch-action: manipulation;
+}
+.machine-controls button:focus-visible, .bench-mouse:focus-visible { outline-color: var(--machine-focus); }
+.machine-power {
+  z-index: 2;
+  left: 68.6%;
+  top: 60.55%;
+  width: max(26px, 6%);
+  height: max(24px, 8%);
+  transform: translate(-50%, -50%);
+  border-radius: 5px;
+}
+.machine-power::before {
+  content: '';
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: .75rem;
+  width: 2.45cqi;
+  height: .75rem;
+  height: 2.45cqi;
+  translate: -50% -50%;
+  border-radius: 12%;
+  background: var(--switch-red);
+  box-shadow: inset 0 1px var(--switch-light), inset 0 -2px var(--switch-shade), 0 0 0 1px var(--switch-edge);
+}
+.machine-power:active::before { box-shadow: inset 0 2px 3px var(--switch-pressed); transform: translateY(1px); }
+.power-light {
+  position: absolute;
+  left: 71.94%;
+  top: 58.88%;
+  width: 2.22%;
+  height: 3.15%;
+  border-radius: 12%;
+  background: var(--power-idle);
+  box-shadow: inset 0 1px var(--power-idle-light), inset 0 -2px var(--power-idle-edge);
+  pointer-events: none;
+}
+.workstation:not([data-phase="off"]) .power-light {
+  background: var(--power-on);
+  box-shadow: inset 0 1px var(--power-on-light), inset 0 -2px var(--power-on-edge);
+}
+.floppy-drive {
+  left: 66%;
+  width: 25.8%;
+  height: 11.7%;
+  border-radius: 3px;
+}
+.upper-drive { top: 31.25%; }
+.lower-drive { top: 44.15%; }
+.floppy-drive[data-program="cafe"] { --inserted-color: var(--disk-cafe); }
+.floppy-drive[data-program="policy"] { --inserted-color: var(--disk-policy); }
+.drive-disk {
+  position: absolute;
+  top: 29%;
+  left: 9%;
+  width: 66%;
+  height: 11%;
+  opacity: 0;
+  border-radius: 1px;
+  background: var(--inserted-color, transparent);
+  box-shadow: 0 1px 3px var(--drive-disk-shadow);
+}
+.floppy-drive[data-program]:not([data-inserting]) .drive-disk { opacity: 1; }
+.drive-light {
+  position: absolute;
+  bottom: 14%;
+  left: 7%;
+  width: 4%;
+  min-width: 3px;
+  aspect-ratio: 2 / 1;
+  border-radius: 1px;
+  background: var(--drive-idle);
+  box-shadow: 0 0 0 1px var(--drive-edge);
+}
+.workstation[data-phase="running"] .floppy-drive[data-active] .drive-light,
+.workstation[data-phase="reading"] .floppy-drive[data-active] .drive-light {
+  background: var(--drive-on);
+}
+.floppy-drive[data-drop="insert"] { box-shadow: inset 0 0 0 2px var(--drive-insert), 0 0 8px var(--drive-insert-shadow); }
+.floppy-drive[data-drop="full"] { box-shadow: inset 0 0 0 2px var(--drive-full); }
+.floppy-drive[data-program]:active { box-shadow: inset 0 0 0 2px var(--drive-pressed); }
+
+.glass {
+  position: absolute;
+  top: 10.15%;
+  left: 11.35%;
+  width: 48.55%;
+  height: 50.55%;
+  border-radius: 7% / 10%;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--phosphor);
+  container-type: inline-size;
+}
+.workstation:not([data-phase="off"]) .glass { background: var(--crt-bg); }
+.glass::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 12px 2px var(--crt-glass-shadow);
+}
+.crt-system {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: .36em;
+  padding: 8% 10%;
+  font: 500 .875rem/1.3 var(--mono);
+  font: 500 clamp(.875rem, 4.7cqi, .94rem)/1.3 var(--mono);
+  background: var(--crt-bg);
+}
+.crt-system strong { display: flex; align-items: baseline; gap: .5em; font-size: 1.24em; letter-spacing: .09em; }
+.crt-message { max-width: 27ch; }
+.crt-progress {
+  position: relative;
+  width: min(5.5em, 100%);
+  height: .3em;
+  margin-top: .6em;
+  background: var(--crt-progress-track);
+  overflow: hidden;
+}
+.crt-progress i { display: block; height: 100%; background: var(--phosphor); transform-origin: left center; }
+.workstation[data-phase="ready"] .crt-progress { visibility: hidden; }
+
+.crt-programs {
+  --app-ink: var(--crt-ink);
+  --app-muted: var(--crt-muted);
+  --app-chrome: var(--crt-chrome);
+  --app-paper: var(--crt-paper);
+  --app-rule: var(--crt-rule);
+  --app-select: var(--crt-select);
+  --app-button: var(--crt-button);
+  --app-on-button: var(--crt-on-button);
+  color: var(--app-ink);
+  background: var(--app-paper);
+}
+.glass .crt-programs { position: absolute; inset: 0; }
+.crt-app {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0;
+  height: 100%;
+  font: 550 .875rem/1.25 var(--sans);
+  font: 550 clamp(.75rem, 4cqi, .875rem)/1.25 var(--sans);
+  font-variant-numeric: tabular-nums;
+}
+#cafe-screen {
+  --app-chrome: var(--cafe-chrome);
+  --app-select: var(--cafe-select);
+  --app-button: var(--cafe-button);
+  --app-on-button: var(--cafe-on-button);
+}
+.crt-app-bar, .crt-app-heading, .crt-record, .crt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: .15em .55em;
+}
+.crt-app-bar {
+  padding: .56em .75em;
+  background: var(--app-chrome);
+  border-bottom: 1px solid var(--app-rule);
+}
+.crt-app-bar strong { font-size: 1.18em; }
+.crt-app-bar a { font-size: .88em; white-space: nowrap; }
+.crt-app-body { overflow: auto; padding: .65em .65em .75em; overscroll-behavior: contain; }
+.crt-app-heading { margin: 0 0 .5em; }
+.crt-app-heading h2 { margin: 0; font: 500 1.7em/.94 var(--serif); }
+.crt-app-heading > span, .crt-record > span { color: var(--app-muted); font-size: .87em; }
+.crt-app-layout { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: .48em; }
+.crt-app-list, .crt-app-actions { display: flex; flex-wrap: wrap; gap: .25em; }
+.crt-app-list { flex-direction: column; }
+.crt-app button {
+  padding: .28em .45em;
+  min-height: 24px;
+  border: 1px solid var(--app-rule);
+  border-radius: 3px;
+  background: var(--app-paper);
+  outline-offset: -2px;
+}
+.crt-app button[aria-pressed="true"] { background: var(--app-select); border-color: var(--app-button); }
+.crt-app button:disabled { color: var(--app-muted); cursor: default; }
+.crt-app .crt-primary { background: var(--app-button); color: var(--app-on-button); border-color: var(--app-button); }
+.crt-app-detail { min-width: 0; padding: .46em; border: 1px solid var(--app-rule); border-radius: 3px; }
+.crt-record { padding-bottom: .36em; border-bottom: 1px solid var(--app-rule); }
+.crt-items, .crt-policy-fields { margin: .4em 0; padding: 0; list-style: none; }
+.crt-items li + li { margin-top: .18em; }
+.crt-total { margin-block: .4em; }
+.crt-policy-fields div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .1em .5em; }
+.crt-policy-fields div + div { margin-top: .3em; }
+.crt-policy-fields dt { color: var(--app-muted); }
+.crt-policy-fields dd { margin: 0; font-weight: 650; }
+.crt-cursor {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  left: 0;
+  width: 12px;
+  height: 15px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px var(--cursor-shadow));
+}
+.crt-cursor::before, .crt-cursor::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cursor-ink);
+  clip-path: polygon(0 0, 100% 62%, 65% 66%, 81% 93%, 59% 100%, 41% 73%, 12% 95%);
+}
+.crt-cursor::after { inset: 1px 2px 2px 1px; background: var(--cursor-light); }
+
+.mouse-pad {
+  position: absolute;
+  inset: 70% 1% 1.5% 70.75%;
+  border-radius: 5%;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--desk-shadow);
+}
+.mouse-cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.bench-mouse {
+  --mouse-sprite: url(assets/workstation.webp) 98.8075% 98.9247% / 669.9% auto no-repeat;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 14.93%;
+  aspect-ratio: 103 / 88;
+  border: 0;
+  padding: 0;
+  border-radius: 16%;
+  background: transparent;
+  filter: drop-shadow(0 3px 2px var(--mouse-shadow));
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+}
+.bench-mouse::before, .bench-mouse::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mouse-sprite);
+  pointer-events: none;
+}
+.bench-mouse::before {
+  /* Exclude the original cable where it enters the mouse sprite. */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 30%, 3% 30%, 6% 19%, 0 19%);
+}
+.bench-mouse::after { clip-path: polygon(23% 0, 67% 0, 73% 7%, 75% 19%, 26% 19%, 23% 10%); }
+.bench-mouse:active::after { transform: translateY(1px); filter: brightness(.75); }
+.bench-mouse[data-dragging] { cursor: grabbing; }
+
+.disk-shelf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem 1rem;
+  padding: .65rem clamp(.6rem, 2vw, 1.3rem);
+  border-top: 1px solid color-mix(in srgb, var(--gold-ink) 28%, transparent);
+}
+.bench-instructions { min-width: 0; }
+.bench-status { display: block; font-variant-numeric: tabular-nums; font-size: .875rem; line-height: 1.25; }
+.bench-instructions p { margin: .25em 0 0; font-size: .75rem; line-height: 1.35; }
+.enlarge-screen {
+  border: 0;
+  padding: .42em .35em .42em 0;
+  min-height: 32px;
+  background: transparent;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+.disk-choices { display: flex; flex: none; gap: clamp(.3rem, 1vw, .65rem); }
+.disk-well { border-radius: 4px; background: var(--disk-well); box-shadow: inset 0 1px 3px var(--disk-well-shadow); }
+.disk {
+  --disk-paper: var(--disk-cafe);
+  position: relative;
+  display: flex;
+  align-items: end;
+  width: clamp(3.35rem, 5.9vw, 5rem);
+  aspect-ratio: 1.06;
+  padding: 0;
+  border: 1px solid var(--disk-edge);
+  border-radius: 3px 9px 2px 2px;
+  background: var(--disk-shell);
+  color: var(--gold-on-action);
+  box-shadow: inset 0 1px var(--disk-light), 0 2px 2px var(--disk-shade);
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+.disk.policy { --disk-paper: var(--disk-policy); }
+.disk::before {
+  content: '';
+  position: absolute;
+  inset: 0 18% auto;
+  height: 33%;
+  background: linear-gradient(90deg, var(--disk-metal-light) 0 61%, var(--disk-metal-ink) 61% 83%, var(--disk-metal-shade) 83%);
+  border: 1px solid var(--disk-metal-edge);
+  border-radius: 0 0 3px 3px;
+}
+.disk::after {
+  content: '';
+  position: absolute;
+  bottom: 7%;
+  left: 5%;
+  width: 6%;
+  height: 7%;
+  background: var(--disk-notch);
+}
+.disk > span {
+  display: grid;
+  align-content: center;
+  width: 100%;
+  min-height: 51%;
+  margin: 0 12% 8%;
+  padding: .12em .24em;
+  border-radius: 2px;
+  background: var(--disk-paper);
+  color: var(--disk-ink);
+  font: 650 clamp(.61rem, 1.06vw, .79rem)/1.04 var(--mono);
+  text-align: left;
+}
+.disk[aria-pressed="true"] { outline: 2px solid var(--disk-paper); outline-offset: 2px; }
+.disk[data-mounted]:not([data-moving]) { opacity: .42; cursor: default; }
+.disk[data-moving] { z-index: 6; }
+.disk[data-dragging] { cursor: grabbing; }
+@media (hover: hover) and (pointer: fine) {
+  .disk:not([data-mounted]):hover { border-color: var(--disk-paper); }
+  .machine-power:hover::before { background: var(--switch-hover); }
+  .crt-app button:not(:disabled):hover, .crt-app a:hover { text-decoration: underline; }
+}
+
+.workstation-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.enlarged-crt {
+  box-sizing: border-box;
+  width: min(38rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  padding: .8rem;
+  border: 1px solid var(--case-edge);
+  border-radius: 8px;
+  background: var(--case);
+  color: var(--ink);
+  box-shadow: 0 1em 4em var(--crt-dialog-shadow), inset 0 2px var(--case-light);
+}
+.enlarged-crt::backdrop { background: var(--crt-dialog-backdrop); }
+.enlarged-crt > header { display: flex; flex-wrap: wrap; gap: .35rem; justify-content: space-between; align-items: center; margin-bottom: .65rem; }
+.enlarged-crt > header h2 { margin: 0; font-size: 1.1rem; }
+.enlarged-crt > header button {
+  min-height: 44px;
+  padding-inline: .85em;
+  border: 1px solid var(--case-edge);
+  border-radius: 4px;
+  background: var(--paper);
+}
+.enlarged-crt .crt-programs { border: 4px solid var(--bezel); border-radius: 5px; }
+.enlarged-crt .crt-app { font-size: 1rem; }
+.enlarged-crt .crt-app button { min-height: 44px; }
+.enlarged-crt .crt-app-body { padding: .85em; }
+
+@container (max-width: 210px) {
+  .crt-app-body { padding: .48em; }
+  .crt-app-list button { padding-inline: .3em; font-size: .91em; white-space: nowrap; }
+}
+/* When the CRT is narrower than the controls, run the same program below the case. */
+.bench > .glass {
+  position: relative;
+  inset: auto;
+  width: 100%;
+  height: auto;
+  margin-top: .5rem;
+  border: 3px solid var(--bezel);
+  border-radius: 5px;
+}
+.bench > .glass .crt-programs { position: static; }
+.bench > .glass .crt-app { font-size: 1rem; }
+.bench > .glass .crt-app button { min-height: 44px; }
+@media (max-width: 820px) {
+  .workstation { max-width: 36rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .changing-light .crt-programs { transition: background-color 240ms ease, border-color 240ms ease; }
+  .workstation[data-motion][data-phase="booting"] .crt-system { animation: crt-start 230ms var(--ease-out) both; }
+  .workstation[data-motion][data-phase="booting"] .crt-progress i { animation: crt-load 520ms var(--ease-out) both; }
+  .workstation[data-motion][data-phase="reading"] .crt-progress i { animation: crt-load 400ms var(--ease-out) both; }
+  .workstation[data-motion][data-phase="reading"] .floppy-drive[data-active] .drive-light { animation: drive-read 400ms steps(1, end) both; }
+  .workstation[data-motion][data-phase="running"] .glass .crt-programs { animation: crt-open 160ms var(--ease-out) both; }
+  @keyframes crt-start {
+    from { opacity: .45; transform: scaleY(.025); }
+    to { opacity: 1; transform: scaleY(1); }
+  }
+  @keyframes crt-load { from { transform: scaleX(.06); } }
+  @keyframes drive-read { 0%, 52% { opacity: .42; } 26%, 78% { opacity: 1; } }
+  @keyframes crt-open { from { opacity: .25; } }
+}
